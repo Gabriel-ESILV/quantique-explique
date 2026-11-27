@@ -17,7 +17,7 @@
 :root[data-theme=light]{color-scheme:light}
 :root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-html{-webkit-text-size-adjust:100%}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:24px}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
 .band{padding-block:clamp(28px,4vw,64px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
 .wrap{max-width:1240px;margin:0 auto}
@@ -26,13 +26,15 @@ h1{font-size:clamp(34px,5vw,52px)}
 h2{font-size:clamp(28px,3.4vw,40px)}
 h3{font-size:17px;font-weight:700;margin:0 0 6px}
 p{margin:0}
-.lead{font-size:17px;max-width:62ch;color:var(--mute);margin-top:12px}
+.lead{font-size:17px;max-width:66ch;color:var(--mute);margin-top:12px}
+nav{display:flex;flex-wrap:wrap;gap:4px 18px;margin-bottom:22px;font-size:15px}
+nav a{text-decoration:none;color:var(--mute);padding:6px 0;border-bottom:1.5px solid transparent}
+nav a:hover{color:var(--ink);border-bottom-color:var(--ink)}
 .top{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px;align-items:end;margin-bottom:28px}
-.top .lead{margin-top:12px}
 .formula{font-size:15px;color:var(--mute);text-align:right;white-space:nowrap}
 .formula b{color:var(--ink);font-weight:500;font-size:19px}
 .lab{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(20px,3vw,40px);align-items:stretch}
-.fig{position:relative;min-height:500px;background:var(--plane);border-radius:4px;overflow:hidden}
+.fig{position:relative;min-height:540px;background:var(--plane);border-radius:4px;overflow:hidden}
 .fig>canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:pan-y;cursor:grab}
 .fig>canvas:active{cursor:grabbing}
 .hint{position:absolute;left:16px;bottom:14px;font-size:13px;color:var(--mute);pointer-events:none}
@@ -50,14 +52,14 @@ p{margin:0}
 .label{font-size:14px;font-weight:700;margin-bottom:8px}
 .gates{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
 button{font:inherit;color:inherit;cursor:pointer}
-button:focus-visible,input:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 .gate{min-height:56px;padding:6px 10px;text-align:left;background:var(--bg);border:1.5px solid var(--ink);border-radius:3px;display:grid;line-height:1.15}
 .gate b{font-size:20px;font-weight:500}
 .gate span{font-size:13px;color:var(--mute)}
 .gate:hover{background:var(--plane)}
 .gate:active{transform:translateY(1px)}
-.sl{display:grid;grid-template-columns:2em minmax(0,1fr) 3.6em;gap:10px;align-items:center;min-height:44px}
-.sl output{text-align:right;font-variant-numeric:tabular-nums}
+.sl{display:grid;grid-template-columns:3.6em minmax(0,1fr) 3.8em;gap:10px;align-items:center;min-height:44px}
+.sl output{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:44px;background:transparent;margin:0}
 input[type=range]::-webkit-slider-runnable-track{height:4px;background:var(--line);border-radius:2px}
 input[type=range]::-moz-range-track{height:4px;background:var(--line);border-radius:2px}
@@ -69,11 +71,12 @@ input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;bac
 .btn:hover{background:var(--plane)}
 .btn.solid:hover{background:color-mix(in srgb,var(--ink) 85%,var(--bg))}
 .ghost{border-color:transparent;background:transparent;color:var(--mute);padding-inline:8px}
-.keys{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,3vw,40px);margin-top:40px;padding-top:24px;border-top:1px solid var(--line)}
+.keys{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(16px,3vw,36px);margin-top:40px;padding-top:24px;border-top:1px solid var(--line)}
 .keys p{color:var(--mute);font-size:16px}
 .alt{background:var(--plane)}
 .circ{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(20px,3vw,40px);margin-top:28px}
 .card{background:var(--bg);border-radius:4px;padding:clamp(16px,2.4vw,28px)}
+.alt2 .card{background:var(--plane)}
 .tools{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:18px}
 .tool{min-width:48px;min-height:44px;padding:6px 12px;border:1.5px solid var(--ink);background:var(--bg);border-radius:3px;font-weight:500;font-size:17px}
 .tool[aria-pressed=true]{background:var(--ink);color:var(--bg)}
@@ -94,41 +97,76 @@ input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;bac
 .tgt::before,.tgt::after{content:"";position:absolute;background:var(--ink);left:50%;top:50%}
 .tgt::before{width:2px;height:26px;margin:-13px 0 0 -1px}
 .tgt::after{width:26px;height:2px;margin:-1px 0 0 -13px}
-.end{height:72px;display:grid;place-items:center;font-size:13px;color:var(--mute)}
+.end{height:72px;display:grid;place-items:center}
 .end::before{content:"";width:12px;height:12px;border:2px solid var(--ink);border-left:0;border-bottom:0;transform:rotate(45deg) translate(-3px,3px)}
 .steps{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:16px}
 .steps .sub{margin-left:auto;white-space:nowrap}
 .cap{margin-top:16px;padding:14px 16px;border-left:3px solid var(--ink);background:var(--plane);font-size:16px}
 .cap b{font-weight:700}
-.presets{display:flex;flex-wrap:wrap;gap:6px;margin-top:18px}
+.presets{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
 .chip{min-height:40px;padding:6px 14px;border:1.5px solid var(--line);background:transparent;border-radius:20px;font-size:15px}
 .chip[aria-pressed=true]{border-color:var(--ink);background:var(--ink);color:var(--bg)}
+.blk{margin-top:24px;padding-top:20px;border-top:1px solid var(--line)}
 .amps{display:grid;gap:4px}
-.amp{display:grid;grid-template-columns:3.4em minmax(0,1fr) 3.6em 5.4em 28px;gap:10px;align-items:center;min-height:40px;font-size:15px}
+.amp,.head{display:grid;grid-template-columns:3.4em minmax(0,1fr) 3.6em 5.6em 28px;gap:10px;align-items:center}
+.amp{min-height:40px;font-size:15px}
+.head{font-size:13px;color:var(--mute);margin-bottom:4px}
+.head span:nth-child(3),.head span:nth-child(4){text-align:right}
 .amp .k{font-weight:500}
 .amp .t{height:18px;background:var(--plane);border-radius:2px;overflow:hidden}
 .amp .t i{display:block;height:100%;background:var(--ink);transition:width .35s}
 .amp .p,.amp .a{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 .amp .a{color:var(--mute)}
 .amp svg{width:28px;height:28px}
-.head{display:grid;grid-template-columns:3.4em minmax(0,1fr) 3.6em 5.4em 28px;gap:10px;font-size:13px;color:var(--mute);margin-bottom:4px}
-.head span:nth-child(3),.head span:nth-child(4){text-align:right}
-.shots{margin-top:24px;padding-top:20px;border-top:1px solid var(--line)}
+.minis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.mini{background:var(--plane);border-radius:4px;padding:10px 12px 12px}
+.mfig{position:relative;height:170px}
+.mfig canvas{position:absolute;inset:0;width:100%;height:100%}
+.mini p{font-size:14px;line-height:1.35}
+.mini b{font-weight:700}
 .corr{margin-top:10px;font-size:15px}
+.code{margin-top:28px}
+.codehead{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-bottom:12px}
+pre{overflow-x:auto;margin:0;padding:16px 18px;background:var(--ink);color:var(--bg);border-radius:4px;font:14px/1.55 ui-monospace,"SF Mono",Menlo,Consolas,monospace}
+.gro{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:clamp(20px,3vw,40px);margin-top:28px;align-items:start}
+.gsteps{display:grid;gap:8px;margin-top:18px}
+.gstep{display:grid;grid-template-columns:2em minmax(0,1fr);gap:4px 10px;text-align:left;padding:10px 14px;min-height:56px;border:1.5px solid var(--line);background:transparent;border-radius:3px}
+.gstep b{font-size:18px;font-weight:500;grid-row:span 2}
+.gstep strong{font-weight:700}
+.gstep span{font-size:14px;color:var(--mute)}
+.gstep[aria-current=step]{border-color:var(--ink);background:color-mix(in srgb,var(--acc) 40%,transparent)}
+.gch{position:relative;height:300px;margin:8px 0 0;border-bottom:1px solid var(--line)}
+.gzero{position:absolute;left:0;right:0;top:50%;height:1.5px;background:var(--ink)}
+.gmean{position:absolute;left:0;right:0;border-top:2px dashed var(--mute);transition:top .45s}
+.gmean span{position:absolute;right:0;top:-24px;font-size:13px;color:var(--mute);background:var(--bg);padding:0 4px}
+.gcols{position:absolute;inset:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+.gcol{position:relative}
+.gbar{position:absolute;left:22%;right:22%;background:var(--ink);transition:all .45s}
+.gbar.m{background:var(--acc);border:2px solid var(--ink)}
+.gval{position:absolute;left:0;right:0;text-align:center;font-size:15px;font-weight:500;font-variant-numeric:tabular-nums;transition:all .45s}
+.gk{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));text-align:center;font-weight:500;padding-top:8px}
+.gk span:nth-child(n){font-size:16px}
+.gk .on{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
+.scale{width:100%;border-collapse:collapse;margin-top:10px;font-size:15px}
+.scale th,.scale td{padding:8px 6px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+.scale th:first-child,.scale td:first-child{text-align:left}
+.scale th{font-size:13px;color:var(--mute);font-weight:400}
+.scale td:last-child{font-weight:700}
 .end-band{display:grid;grid-template-columns:repeat(auto-fit,minmax(15em,1fr));gap:clamp(16px,3vw,36px);margin-top:28px}
 .end-band div{border-top:2px solid var(--ink);padding-top:14px}
 .end-band p{color:var(--mute)}
 a{color:inherit;text-decoration-thickness:1px;text-underline-offset:3px}
 .foot{margin-top:40px;font-size:14px;color:var(--mute)}
-@media(max-width:900px){.lab,.circ{grid-template-columns:minmax(0,1fr)}.fig{min-height:420px}.keys{grid-template-columns:minmax(0,1fr)}.top{grid-template-columns:minmax(0,1fr)}.formula{text-align:left}}
-@media(max-width:600px){.fig{min-height:340px}.grid{grid-template-columns:2.4em repeat(5,minmax(0,1fr)) 1.4em}.g{width:36px;height:36px;font-size:16px}.amp,.head{grid-template-columns:3em minmax(0,1fr) 3.2em 4.8em 24px;gap:6px;font-size:14px}.formula{white-space:normal}.steps .sub{margin-left:0}}
+@media(max-width:900px){.lab,.circ,.gro{grid-template-columns:minmax(0,1fr)}.fig{min-height:420px}.keys{grid-template-columns:repeat(2,minmax(0,1fr))}.top{grid-template-columns:minmax(0,1fr)}.formula{text-align:left}}
+@media(max-width:600px){.fig{min-height:340px}.keys{grid-template-columns:minmax(0,1fr)}.grid{grid-template-columns:2.4em repeat(5,minmax(0,1fr)) 1.4em}.g{width:36px;height:36px;font-size:16px}.amp,.head{grid-template-columns:3em minmax(0,1fr) 3.2em 5em 24px;gap:6px;font-size:14px}.formula{white-space:normal}.steps .sub{margin-left:0}.mfig{height:140px}.gch{height:240px}pre{font-size:13px}.scale{font-size:13px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
 <body>
 
-<section class="band">
+<section class="band" id="sphere">
 <div class="wrap">
+  <nav aria-label="Sections"><a href="#sphere">Sphère de Bloch</a><a href="#circuit">Circuit à deux qubits</a><a href="#grover">Algorithme de Grover</a><a href="#retenir">À retenir</a></nav>
   <div class="top">
     <div>
       <h1>Le qubit, à la main</h1>
@@ -161,6 +199,7 @@ a{color:inherit;text-decoration-thickness:1px;text-underline-offset:3px}
         <p class="label">Ou règle la flèche directement</p>
         <label class="sl"><span>θ</span><input type="range" id="th" min="0" max="180" step="1" value="0"><output id="tho"></output></label>
         <label class="sl"><span>φ</span><input type="range" id="ph" min="0" max="359" step="1" value="0"><output id="pho"></output></label>
+        <label class="sl"><span>Bruit</span><input type="range" id="nz" min="0" max="100" step="1" value="0"><output id="nzo"></output></label>
       </div>
       <div>
         <div class="row">
@@ -181,14 +220,15 @@ a{color:inherit;text-decoration-thickness:1px;text-underline-offset:3px}
     <div><h3>Superposition</h3><p>Une flèche à l'équateur n'est pas « 0 et 1 à la fois ». C'est un état précis, qui donne 0 ou 1 avec 50 % de chances chacun quand on le mesure.</p></div>
     <div><h3>Phase</h3><p>Tourne autour de l'axe vertical avec Z, S ou T : les probabilités ne bougent pas. Cette direction invisible compte pourtant, car elle décide des interférences.</p></div>
     <div><h3>Mesure</h3><p>Mesurer détruit la superposition : la flèche saute au pôle obtenu. Pour estimer les probabilités, il faut préparer et mesurer de nombreuses copies.</p></div>
+    <div><h3>Bruit</h3><p>Monte le curseur : la flèche rentre dans la sphère. L'environnement efface peu à peu l'état, jusqu'au centre où le qubit n'est plus qu'un pile ou face.</p></div>
   </div>
 </div>
 </section>
 
-<section class="band alt">
+<section class="band alt" id="circuit">
 <div class="wrap">
   <h2>Deux qubits : interférence et intrication</h2>
-  <p class="lead">Choisis un exemple ou place tes portes, puis lance le circuit. À droite, les quatre amplitudes évoluent colonne par colonne. Leur carré donne la probabilité, leur signe (la phase) permet aux chemins de s'additionner ou de s'annuler.</p>
+  <p class="lead">Choisis un exemple ou place tes portes, puis lance le circuit. Les quatre amplitudes évoluent colonne par colonne : leur carré donne la probabilité, leur signe permet aux chemins de s'additionner ou de s'annuler. Les deux petites sphères montrent chaque qubit vu seul.</p>
 
   <div class="circ">
     <div class="card">
@@ -203,32 +243,102 @@ a{color:inherit;text-decoration-thickness:1px;text-underline-offset:3px}
       </div>
       <div class="cap" id="cap"></div>
       <div class="presets" id="pre"></div>
+
+      <div class="blk">
+        <p class="label">Bruit du matériel : erreur par porte à deux qubits</p>
+        <label class="sl"><span>CNOT</span><input type="range" id="cnz" min="0" max="10" step="0.1" value="0"><output id="cnzo"></output></label>
+        <div class="presets" id="npre" style="margin-top:4px">
+          <button class="chip" data-e="0">Machine parfaite</button>
+          <button class="chip" data-e="0.3">IBM Heron, 2025 (≈ 0,3 %)</button>
+          <button class="chip" data-e="2">Génération 2022 (≈ 2 %)</button>
+          <button class="chip" data-e="10">Très bruité (10 %)</button>
+        </div>
+        <p class="sub" style="margin-top:10px" id="fid"></p>
+      </div>
     </div>
 
     <div class="card">
       <p class="label">État après l'étape en cours</p>
       <div class="head"><span>Base</span><span>Probabilité</span><span>%</span><span>Amplitude</span><span></span></div>
       <div class="amps" id="amps"></div>
-      <div class="shots">
-        <div class="row"><button class="btn solid" id="shot">Mesurer 1000 fois</button><span class="sub">sur l'état affiché</span></div>
+
+      <div class="blk">
+        <p class="label">Chaque qubit vu seul</p>
+        <div class="minis">
+          <div class="mini"><div class="mfig"><canvas id="m0" aria-label="Sphère du qubit q0 seul"></canvas></div><p id="t0"></p></div>
+          <div class="mini"><div class="mfig"><canvas id="m1" aria-label="Sphère du qubit q1 seul"></canvas></div><p id="t1"></p></div>
+        </div>
+      </div>
+
+      <div class="blk">
+        <div class="row"><button class="btn solid" id="shot">Mesurer 1000 fois</button><span class="sub">sur l'état affiché, bruit compris</span></div>
         <div class="amps" id="hist" style="margin-top:12px"></div>
         <p class="corr" id="corr"></p>
       </div>
     </div>
   </div>
+
+  <div class="card code">
+    <div class="codehead">
+      <div><p class="label" style="margin:0">Ce circuit en Qiskit</p><p class="sub">À coller dans un notebook, puis à lancer sur un vrai processeur via <a href="https://quantum.cloud.ibm.com/">IBM Quantum</a>.</p></div>
+      <button class="btn" id="cpq">Copier le code</button>
+    </div>
+    <pre><code id="qk"></code></pre>
+  </div>
 </div>
 </section>
 
-<section class="band">
+<section class="band" id="grover">
+<div class="wrap">
+  <h2>Grover : trouver la bonne case en une seule question</h2>
+  <p class="lead">Quatre cases, une seule est marquée. En classique, il faut les ouvrir une par une : 2,25 essais en moyenne. L'algorithme de Grover interroge l'oracle une seule fois et tombe juste à tous les coups. Le secret : inverser un signe, puis faire interférer.</p>
+
+  <div class="gro">
+    <div>
+      <p class="label">Case marquée (l'oracle la connaît, pas toi)</p>
+      <div class="presets" id="gm" style="margin-top:0"></div>
+      <div class="gsteps" id="gs"></div>
+      <div class="row" style="margin-top:14px">
+        <button class="btn solid" id="gplay">Lancer l'algorithme</button>
+        <button class="btn" id="gshot">Mesurer 1000 fois</button>
+      </div>
+      <p class="corr" id="gres"></p>
+    </div>
+    <div class="card" style="background:var(--plane)">
+      <p class="label" id="gtitle"></p>
+      <p class="sub" id="gcap" style="min-height:4.2em;font-size:15px"></p>
+      <div class="gch" id="gch" role="img" aria-label="Amplitudes signées des quatre cases"></div>
+      <div class="gk" id="gk"></div>
+    </div>
+  </div>
+
+  <div class="gro" style="align-items:start">
+    <div>
+      <h3>Et avec beaucoup plus de cases ?</h3>
+      <p style="color:var(--mute)">Pour N cases, il faut environ N/2 essais en classique, contre environ (π/4)·√N appels à l'oracle avec Grover. L'avantage est quadratique : énorme pour les grandes recherches, mais pas exponentiel.</p>
+      <div class="scroll" style="overflow-x:auto"><table class="scale" id="sc"><thead><tr><th>Cases N</th><th>Classique, en moyenne</th><th>Grover</th></tr></thead><tbody></tbody></table></div>
+    </div>
+    <div class="card" style="background:var(--plane)">
+      <div class="codehead">
+        <div><p class="label" style="margin:0">Grover en Qiskit</p><p class="sub" id="gqs"></p></div>
+        <button class="btn" id="cpg">Copier le code</button>
+      </div>
+      <pre><code id="gq"></code></pre>
+    </div>
+  </div>
+</div>
+</section>
+
+<section class="band alt" id="retenir">
 <div class="wrap">
   <h2>Ce qu'il faut retenir</h2>
-  <div class="end-band">
+  <div class="end-band alt2">
     <div><h3>Amplitudes, pas probabilités</h3><p>Un état quantique est une liste de nombres complexes. Seul leur module au carré est observable, mais leurs signes et phases font tout le calcul.</p></div>
-    <div><h3>L'interférence fait le travail</h3><p>Un algorithme quantique arrange ses portes pour que les mauvaises réponses s'annulent et que la bonne se renforce, comme dans l'exemple H, Z, H.</p></div>
-    <div><h3>L'intrication est une corrélation</h3><p>Dans une paire de Bell, chaque qubit seul est parfaitement aléatoire. Les deux ensemble sont toujours d'accord. Aucune information ne voyage pour autant.</p></div>
-    <div><h3>Pour aller plus loin</h3><p>Les mêmes circuits tournent sur de vraies machines avec <a href="https://quantum.ibm.com/composer">IBM Quantum Composer</a> ou la bibliothèque Python <a href="https://www.ibm.com/quantum/qiskit">Qiskit</a>.</p></div>
+    <div><h3>L'interférence fait le travail</h3><p>Un algorithme quantique arrange ses portes pour que les mauvaises réponses s'annulent et que la bonne se renforce, comme Grover ou l'exemple H, Z, H.</p></div>
+    <div><h3>L'intrication est une corrélation</h3><p>Dans une paire de Bell, chaque qubit seul a une flèche nulle : il est parfaitement aléatoire. Les deux ensemble sont toujours d'accord, sans qu'aucune information ne voyage.</p></div>
+    <div><h3>Le bruit est l'obstacle</h3><p>Chaque porte réelle rate un peu. Au bout de quelques centaines de portes, l'état se dilue : d'où la course à la correction d'erreurs.</p></div>
   </div>
-  <p class="foot">Simulation exacte du vecteur d'état, calculée dans ta page. Les mesures utilisent un tirage aléatoire, donc les comptes varient d'un essai à l'autre.</p>
+  <p class="foot">Simulation exacte du vecteur d'état, calculée dans ta page. Le bruit est modélisé par une dépolarisation simple : un ordre de grandeur, pas le comportement exact d'une machine. Taux d'erreur IBM Heron : médiane publiée d'environ 0,2 à 0,3 % par porte à deux qubits.</p>
 </div>
 </section>
 
@@ -237,8 +347,53 @@ a{color:inherit;text-decoration-thickness:1px;text-underline-offset:3px}
 const $=id=>document.getElementById(id);
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const fr=(x,d)=>{let s=(Math.round(x*10**d)/10**d).toFixed(d).replace(/\.?0+$/,'');if(s==='-0'||s==='')s='0';return s.replace('.',',').replace('-','−')};
+const probe=document.createElement('span');probe.style.display='none';document.body.appendChild(probe);
+const col=n=>{probe.style.color=`var(--${n})`;return getComputedStyle(probe).color};
+const copy=async(btn,txt)=>{const old=btn.textContent;try{await navigator.clipboard.writeText(txt);btn.textContent='Copié'}catch(e){btn.textContent='Sélectionne le code puis Ctrl+C'}setTimeout(()=>btn.textContent=old,1800)};
 
-/* ---------- Sphère de Bloch ---------- */
+/* ---------- Rendu d'une sphère de Bloch ---------- */
+function sphere(cv,vec,o){
+  const ctx=cv.getContext('2d'),dpr=devicePixelRatio||1,W=cv.clientWidth,H=cv.clientHeight;
+  if(!W||!H)return;
+  if(cv.width!==Math.round(W*dpr)||cv.height!==Math.round(H*dpr)){cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr)}
+  ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,W,H);
+  const ink=col('ink'),mute=col('mute'),line=col('line'),bg=col('bg'),pl=col('plane2'),acc='#ffe600',mini=o.mini;
+  const R=Math.min(W,H)*(mini?.34:.36),cx=W/2,cy=H/2+(mini?-2:4);
+  const cA=Math.cos(o.yaw),sA=Math.sin(o.yaw),cB=Math.cos(o.pitch),sB=Math.sin(o.pitch);
+  const P=p=>{const x1=p[0]*cA-p[1]*sA,y1=p[0]*sA+p[1]*cA,z1=p[2];return{x:cx+R*y1,y:cy-R*(z1*cB-x1*sB),d:x1*cB+z1*sB}};
+  const circle=(f,front)=>{ctx.beginPath();let pen=false;
+    for(let i=0;i<=96;i++){const t=i/96*2*Math.PI,q=P(f(t));if((q.d>=0)===front){pen?ctx.lineTo(q.x,q.y):ctx.moveTo(q.x,q.y);pen=true}else pen=false}ctx.stroke()};
+  const rings=[t=>[Math.cos(t),Math.sin(t),0],t=>[Math.cos(t),0,Math.sin(t)],t=>[0,Math.cos(t),Math.sin(t)]];
+  ctx.lineWidth=1;ctx.strokeStyle=line;ctx.setLineDash([3,4]);rings.forEach(f=>circle(f,false));ctx.setLineDash([]);
+  const g=ctx.createRadialGradient(cx-R*.35,cy-R*.4,R*.1,cx,cy,R);
+  g.addColorStop(0,'rgba(255,255,255,.55)');g.addColorStop(1,'rgba(255,255,255,0)');
+  ctx.fillStyle=g;ctx.beginPath();ctx.arc(cx,cy,R,0,7);ctx.fill();
+  ctx.strokeStyle=ink;ctx.lineWidth=mini?1.2:1.5;ctx.beginPath();ctx.arc(cx,cy,R,0,7);ctx.stroke();
+  if(!mini){ctx.fillStyle=pl;ctx.beginPath();ctx.ellipse(cx,cy+R*1.12,R*.7,R*.08,0,0,7);ctx.fill()}
+  ctx.strokeStyle=mute;ctx.lineWidth=1;
+  [[1,0,0],[0,1,0],[0,0,1]].forEach(a=>{const p=P(a),q=P(a.map(x=>-x));ctx.beginPath();ctx.moveTo(q.x,q.y);ctx.lineTo(p.x,p.y);ctx.stroke()});
+  ctx.strokeStyle=ink;ctx.lineWidth=1.2;circle(rings[0],true);ctx.strokeStyle=line;circle(rings[1],true);circle(rings[2],true);
+  ctx.font=`500 ${mini?13:15}px "Hanken Grotesk",system-ui,sans-serif`;ctx.textAlign='center';ctx.textBaseline='middle';ctx.lineJoin='round';
+  const labs=mini?[[[0,0,1.25],'|0⟩'],[[0,0,-1.25],'|1⟩']]:[[[0,0,1.2],'|0⟩'],[[0,0,-1.2],'|1⟩'],[[1.25,0,0],'|+⟩'],[[-1.2,0,0],'|−⟩'],[[0,1.22,0],'|+i⟩'],[[0,-1.22,0],'|−i⟩']];
+  labs.forEach(([p,t])=>{const q=P(p);ctx.lineWidth=4;ctx.strokeStyle=bg;ctx.strokeText(t,q.x,q.y);ctx.fillStyle=q.d<-.2?mute:ink;ctx.fillText(t,q.x,q.y)});
+  if(o.trail&&o.trail.length>1){ctx.strokeStyle=ink;ctx.lineWidth=1.5;ctx.setLineDash([2,3]);ctx.beginPath();
+    o.trail.forEach((p,i)=>{const q=P(p);i?ctx.lineTo(q.x,q.y):ctx.moveTo(q.x,q.y)});ctx.stroke();ctx.setLineDash([])}
+  const o0=P([0,0,0]),L=Math.hypot(...vec);
+  if(L>.03){
+    const tip=P(vec),foot=P([vec[0],vec[1],0]);
+    ctx.strokeStyle=mute;ctx.setLineDash([4,4]);ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(o0.x,o0.y);ctx.lineTo(foot.x,foot.y);ctx.lineTo(tip.x,tip.y);ctx.stroke();ctx.setLineDash([]);
+    const ang=Math.atan2(tip.y-o0.y,tip.x-o0.x),len=Math.hypot(tip.x-o0.x,tip.y-o0.y),hs=Math.min(mini?11:16,len*.45);
+    const bx=tip.x-Math.cos(ang)*hs,by=tip.y-Math.sin(ang)*hs,w=mini?.6:1;
+    ctx.globalAlpha=tip.d<-.05?.55:1;ctx.lineCap='round';
+    ctx.strokeStyle=ink;ctx.lineWidth=8*w;ctx.beginPath();ctx.moveTo(o0.x,o0.y);ctx.lineTo(bx,by);ctx.stroke();
+    ctx.strokeStyle=acc;ctx.lineWidth=4.5*w;ctx.beginPath();ctx.moveTo(o0.x,o0.y);ctx.lineTo(bx,by);ctx.stroke();
+    const px=Math.cos(ang+Math.PI/2)*hs*.55,py=Math.sin(ang+Math.PI/2)*hs*.55;
+    ctx.fillStyle=acc;ctx.strokeStyle=ink;ctx.lineWidth=2*w;ctx.beginPath();ctx.moveTo(tip.x,tip.y);ctx.lineTo(bx+px,by+py);ctx.lineTo(bx-px,by-py);ctx.closePath();ctx.fill();ctx.stroke();
+    ctx.globalAlpha=1}
+  ctx.fillStyle=L>.03?ink:acc;ctx.strokeStyle=ink;ctx.lineWidth=2;ctx.beginPath();ctx.arc(o0.x,o0.y,L>.03?3.5:6,0,7);ctx.fill();if(L<=.03)ctx.stroke();
+}
+
+/* ---------- Sphère principale ---------- */
 const GATES=[
   {k:'H',d:'demi-tour, axe diagonal',ax:[Math.SQRT1_2,0,Math.SQRT1_2],a:Math.PI},
   {k:'X',d:'demi-tour autour de x',ax:[1,0,0],a:Math.PI},
@@ -249,95 +404,45 @@ const GATES=[
 ];
 $('gates').innerHTML=GATES.map((g,i)=>`<button class="gate" data-i="${i}"><b>${g.k}</b><span>${g.d}</span></button>`).join('');
 
-let v=[0,0,1],lastPhi=0,trail=[],anim=null,queue=[],tally=[0,0];
+let v=[0,0,1],lastPhi=0,trail=[],anim=null,queue=[],tally=[0,0],lam=1;
 let yaw=-0.62,pitch=0.32;
-const cv=$('sph'),ctx=cv.getContext('2d');
-const probe=document.createElement('span');probe.style.display='none';document.body.appendChild(probe);
-const col=n=>{probe.style.color=`var(--${n})`;return getComputedStyle(probe).color};
-
+const cv=$('sph');
 const rot=(p,k,a)=>{const c=Math.cos(a),s=Math.sin(a),d=k[0]*p[0]+k[1]*p[1]+k[2]*p[2];
   const cr=[k[1]*p[2]-k[2]*p[1],k[2]*p[0]-k[0]*p[2],k[0]*p[1]-k[1]*p[0]];
   return [0,1,2].map(i=>p[i]*c+cr[i]*s+k[i]*d*(1-c))};
 const norm=p=>{const l=Math.hypot(...p)||1;return p.map(x=>x/l)};
-
-function draw(){
-  const dpr=devicePixelRatio||1,W=cv.clientWidth,H=cv.clientHeight;
-  if(cv.width!==Math.round(W*dpr)||cv.height!==Math.round(H*dpr)){cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr)}
-  ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,W,H);
-  const ink=col('ink'),mute=col('mute'),line=col('line'),bg=col('bg'),pl=col('plane2'),acc='#ffe600';
-  const R=Math.min(W*.36,H*.36),cx=W/2,cy=H/2+4;
-  const cA=Math.cos(yaw),sA=Math.sin(yaw),cB=Math.cos(pitch),sB=Math.sin(pitch);
-  const P=p=>{const x1=p[0]*cA-p[1]*sA,y1=p[0]*sA+p[1]*cA,z1=p[2];return{x:cx+R*y1,y:cy-R*(z1*cB-x1*sB),d:x1*cB+z1*sB}};
-  const circle=(f,front)=>{ctx.beginPath();let pen=false;
-    for(let i=0;i<=96;i++){const t=i/96*2*Math.PI,q=P(f(t));if((q.d>=0)===front){pen?ctx.lineTo(q.x,q.y):ctx.moveTo(q.x,q.y);pen=true}else pen=false}ctx.stroke()};
-  const rings=[t=>[Math.cos(t),Math.sin(t),0],t=>[Math.cos(t),0,Math.sin(t)],t=>[0,Math.cos(t),Math.sin(t)]];
-  // arrière
-  ctx.lineWidth=1;ctx.strokeStyle=line;ctx.setLineDash([3,4]);rings.forEach(f=>circle(f,false));ctx.setLineDash([]);
-  // sphère
-  const g=ctx.createRadialGradient(cx-R*.35,cy-R*.4,R*.1,cx,cy,R);
-  g.addColorStop(0,'rgba(255,255,255,.55)');g.addColorStop(1,'rgba(255,255,255,0)');
-  ctx.fillStyle=g;ctx.beginPath();ctx.arc(cx,cy,R,0,7);ctx.fill();
-  ctx.strokeStyle=ink;ctx.lineWidth=1.5;ctx.beginPath();ctx.arc(cx,cy,R,0,7);ctx.stroke();
-  // ombre au sol
-  ctx.fillStyle=pl;ctx.beginPath();ctx.ellipse(cx,cy+R*1.12,R*.7,R*.08,0,0,7);ctx.fill();
-  // axes
-  ctx.strokeStyle=mute;ctx.lineWidth=1;
-  [[1,0,0],[0,1,0],[0,0,1]].forEach(a=>{const p=P(a),q=P(a.map(x=>-x));ctx.beginPath();ctx.moveTo(q.x,q.y);ctx.lineTo(p.x,p.y);ctx.stroke()});
-  // avant
-  ctx.strokeStyle=ink;ctx.lineWidth=1.2;circle(rings[0],true);ctx.strokeStyle=line;circle(rings[1],true);circle(rings[2],true);
-  // libellés
-  ctx.font='500 15px "Hanken Grotesk",system-ui,sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';
-  ctx.lineJoin='round';
-  [[[0,0,1.2],'|0⟩'],[[0,0,-1.2],'|1⟩'],[[1.25,0,0],'|+⟩'],[[-1.2,0,0],'|−⟩'],[[0,1.22,0],'|+i⟩'],[[0,-1.22,0],'|−i⟩']].forEach(([p,t])=>{
-    const q=P(p);ctx.lineWidth=4;ctx.strokeStyle=bg;ctx.strokeText(t,q.x,q.y);ctx.fillStyle=q.d<-.2?mute:ink;ctx.fillText(t,q.x,q.y)});
-  // trace
-  if(trail.length>1){ctx.strokeStyle=ink;ctx.lineWidth=1.5;ctx.setLineDash([2,3]);ctx.beginPath();
-    trail.forEach((p,i)=>{const q=P(p);i?ctx.lineTo(q.x,q.y):ctx.moveTo(q.x,q.y)});ctx.stroke();ctx.setLineDash([])}
-  // projection
-  const tip=P(v),foot=P([v[0],v[1],0]),o=P([0,0,0]);
-  ctx.strokeStyle=mute;ctx.setLineDash([4,4]);ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(o.x,o.y);ctx.lineTo(foot.x,foot.y);ctx.lineTo(tip.x,tip.y);ctx.stroke();ctx.setLineDash([]);
-  // flèche d'état
-  const ang=Math.atan2(tip.y-o.y,tip.x-o.x),len=Math.hypot(tip.x-o.x,tip.y-o.y),hs=Math.min(16,len*.4);
-  const bx=tip.x-Math.cos(ang)*hs,by=tip.y-Math.sin(ang)*hs;
-  ctx.globalAlpha=tip.d<-.05?.55:1;
-  ctx.lineCap='round';ctx.strokeStyle=ink;ctx.lineWidth=8;ctx.beginPath();ctx.moveTo(o.x,o.y);ctx.lineTo(bx,by);ctx.stroke();
-  ctx.strokeStyle=acc;ctx.lineWidth=4.5;ctx.beginPath();ctx.moveTo(o.x,o.y);ctx.lineTo(bx,by);ctx.stroke();
-  ctx.fillStyle=acc;ctx.strokeStyle=ink;ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(tip.x,tip.y);
-  ctx.lineTo(bx+Math.cos(ang+Math.PI/2)*hs*.55,by+Math.sin(ang+Math.PI/2)*hs*.55);
-  ctx.lineTo(bx-Math.cos(ang+Math.PI/2)*hs*.55,by-Math.sin(ang+Math.PI/2)*hs*.55);ctx.closePath();ctx.fill();ctx.stroke();
-  ctx.globalAlpha=1;ctx.fillStyle=ink;ctx.beginPath();ctx.arc(o.x,o.y,3.5,0,7);ctx.fill();
-}
+const draw=()=>sphere(cv,v.map(x=>x*lam),{yaw,pitch,trail:trail.map(p=>p.map(x=>x*lam))});
 
 function readout(){
   const th=Math.acos(Math.max(-1,Math.min(1,v[2])));
   let ph=Math.atan2(v[1],v[0])*180/Math.PI;if(ph<0)ph+=360;
   const a=Math.cos(th/2),b=Math.sin(th/2);
   if(b>1e-3&&a>1e-3)lastPhi=ph;
-  const thd=th*180/Math.PI,phd=Math.round(lastPhi)%360;
+  const thd=th*180/Math.PI,phd=Math.round(lastPhi)%360,aT=a>1e-3,bT=b>1e-3;
   let s='|ψ⟩ = ';
-  const aT=a>1e-3,bT=b>1e-3;
   if(aT)s+=`${fr(a,3)}&thinsp;|0⟩`;
   if(bT){let sign='+',ex='';
-    if(Math.abs(phd)<1||phd>359)sign='+';else if(Math.abs(phd-180)<1)sign='−';else ex=`&thinsp;e<sup>i·${phd}°</sup>`;
+    if(phd<1||phd>359)sign='+';else if(Math.abs(phd-180)<1)sign='−';else ex=`&thinsp;e<sup>i·${phd}°</sup>`;
     if(aT)s+=` ${sign} `;else if(sign==='−')s+='−';
     s+=`${fr(b,3)}${ex}&thinsp;|1⟩`}
   $('ket').innerHTML=s;
-  $('ang').textContent=`θ = ${Math.round(thd)}°, φ = ${bT&&aT?phd+'°':'sans effet aux pôles'}`;
-  const p0=a*a,p1=b*b;
+  $('ang').textContent=`θ = ${Math.round(thd)}°, φ = ${bT&&aT?phd+'°':'sans effet aux pôles'}`+(lam<1?`. Avec ce bruit, l'état n'est plus pur : flèche de longueur ${fr(lam,2)} au lieu de 1.`:'');
+  const p0=(1+lam*v[2])/2,p1=1-p0;
   $('b0').style.width=(p0*100)+'%';$('b1').style.width=(p1*100)+'%';
   $('v0').textContent=fr(p0*100,1)+' %';$('v1').textContent=fr(p1*100,1)+' %';
   $('th').value=Math.round(thd);$('tho').textContent=Math.round(thd)+'°';
   $('ph').value=phd;$('pho').textContent=phd+'°';
+  $('nzo').textContent=Math.round((1-lam)*100)+' %';
 }
 function render(){draw();readout()}
 
-function animate(ax,a,dur,after){
+function animate(ax,a,dur){
   const v0=v.slice(),t0=performance.now();trail=[v0];
-  if(RM||dur===0){v=rot(v0,ax,a);trail=[];render();after&&after();return}
+  if(RM||dur===0){v=rot(v0,ax,a);trail=[];render();next();return}
   anim=true;
   const step=now=>{const t=Math.min(1,(now-t0)/dur),e=t<.5?2*t*t:1-(-2*t+2)**2/2;
     v=rot(v0,ax,a*e);trail.push(v.slice());render();
-    if(t<1)requestAnimationFrame(step);else{anim=null;setTimeout(()=>{trail=[];render()},700);after&&after();next()}};
+    if(t<1)requestAnimationFrame(step);else{anim=null;setTimeout(()=>{if(!anim){trail=[];render()}},700);next()}};
   requestAnimationFrame(step);
 }
 function next(){if(!anim&&queue.length){const g=queue.shift();animate(g.ax,g.a,650)}}
@@ -346,31 +451,27 @@ $('gates').addEventListener('click',e=>{const b=e.target.closest('.gate');if(!b)
 function setAngles(){const th=$('th').value*Math.PI/180,ph=$('ph').value*Math.PI/180;lastPhi=+$('ph').value;
   v=[Math.sin(th)*Math.cos(ph),Math.sin(th)*Math.sin(ph),Math.cos(th)];trail=[];render()}
 $('th').addEventListener('input',setAngles);$('ph').addEventListener('input',setAngles);
+$('nz').addEventListener('input',()=>{lam=1-$('nz').value/100;render()});
 
 function showTally(){const n=tally[0]+tally[1]||1;
   $('c0').style.width=(tally[0]/n*100)+'%';$('c1').style.width=(tally[1]/n*100)+'%';
   $('n0').textContent=tally[0];$('n1').textContent=tally[1];
   $('tal').textContent=tally[0]+tally[1]?`${tally[0]+tally[1]} mesures : ${fr(tally[0]/n*100,1)} % de 0, ${fr(tally[1]/n*100,1)} % de 1.`:"Aucune mesure pour l'instant."}
 let resT;
-$('meas').addEventListener('click',()=>{if(anim)return;const p0=(1+v[2])/2,r=Math.random()<p0?0:1;tally[r]++;showTally();
+$('meas').addEventListener('click',()=>{if(anim)return;const p0=(1+lam*v[2])/2,r=Math.random()<p0?0:1;tally[r]++;showTally();
   const target=[0,0,r?-1:1],c=[v[1]*target[2]-v[2]*target[1],v[2]*target[0]-v[0]*target[2],v[0]*target[1]-v[1]*target[0]];
   const a=Math.acos(Math.max(-1,Math.min(1,v[2]*target[2])));
   const res=$('res');res.textContent=`Résultat : ${r}. La flèche est projetée sur |${r}⟩`;res.classList.add('on');clearTimeout(resT);resT=setTimeout(()=>res.classList.remove('on'),2200);
   if(a<1e-6){render();return}
   animate(Math.hypot(...c)>1e-6?norm(c):[1,0,0],a,220)});
-$('m100').addEventListener('click',()=>{const p0=(1+v[2])/2;for(let i=0;i<100;i++)tally[Math.random()<p0?0:1]++;showTally()});
-$('reset').addEventListener('click',()=>{queue=[];v=[0,0,1];lastPhi=0;trail=[];tally=[0,0];showTally();render()});
+$('m100').addEventListener('click',()=>{const p0=(1+lam*v[2])/2;for(let i=0;i<100;i++)tally[Math.random()<p0?0:1]++;showTally()});
+$('reset').addEventListener('click',()=>{queue=[];v=[0,0,1];lastPhi=0;trail=[];tally=[0,0];lam=1;$('nz').value=0;showTally();render()});
 
 let drag=null;
 cv.addEventListener('pointerdown',e=>{drag={x:e.clientX,y:e.clientY,yaw,pitch};cv.setPointerCapture(e.pointerId)});
 cv.addEventListener('pointermove',e=>{if(!drag)return;yaw=drag.yaw+(e.clientX-drag.x)*.01;
   if(e.pointerType==='mouse')pitch=Math.max(-1.2,Math.min(1.2,drag.pitch+(e.clientY-drag.y)*.01));draw()});
 const stop=()=>drag=null;cv.addEventListener('pointerup',stop);cv.addEventListener('pointercancel',stop);
-const ro=new ResizeObserver(draw);ro.observe(cv);
-const mo=new MutationObserver(draw);mo.observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
-matchMedia('(prefers-color-scheme: dark)').addEventListener('change',draw);
-document.fonts&&document.fonts.ready.then(draw);
-render();showTally();
 
 /* ---------- Circuit à deux qubits ---------- */
 const s2=Math.SQRT1_2;
@@ -383,24 +484,30 @@ function apply1(s,U,q){const m=MASK[q],o=s.map(c=>c.slice());
 function cnot(s,c){const mc=MASK[c],mt=MASK[1-c];return s.map((_,i)=>s[i&mc?i^mt:i].slice())}
 
 const NC=5;
-let cols,step,tool='H',playT=null,preset=3;
+let cols,step,tool='H',playT=null,preset=3,eps=0;
 const empty=()=>Array.from({length:NC},()=>({cn:-1,g:['','']}));
 const PRESETS=[
-  {n:'Superposition',b:c=>{c[0].g[0]='H'},t:'<b>Superposition.</b> Une porte H met q0 en équilibre : |00⟩ et |10⟩ sortent chacun une fois sur deux.'},
+  {n:'Superposition',b:c=>{c[0].g[0]='H'},t:'<b>Superposition.</b> Une porte H met q0 en équilibre : |00⟩ et |10⟩ sortent chacun une fois sur deux. Sa petite sphère pointe vers |+⟩.'},
   {n:'Interférence',b:c=>{c[0].g[0]='H';c[1].g[0]='H'},t:'<b>Interférence.</b> Après deux H, q0 revient à 0 à coup sûr. Les deux chemins vers |10⟩ portent +0,5 et −0,5 : ils s\'annulent.'},
   {n:'Phase cachée',b:c=>{c[0].g[0]='H';c[1].g[0]='Z';c[2].g[0]='H'},t:'<b>Phase cachée.</b> Z ne change aucune probabilité, il inverse seulement un signe. Le second H transforme ce signe en résultat certain : |10⟩.'},
-  {n:'Paire de Bell',b:c=>{c[0].g[0]='H';c[1].cn=0},t:'<b>Intrication.</b> H puis CNOT donnent (|00⟩ + |11⟩)/√2. Chaque qubit seul est aléatoire, mais les deux résultats sont toujours identiques.'},
+  {n:'Paire de Bell',b:c=>{c[0].g[0]='H';c[1].cn=0},t:'<b>Intrication.</b> H puis CNOT donnent (|00⟩ + |11⟩)/√2. Regarde les petites sphères : après le CNOT, les deux flèches disparaissent. Aucun qubit n\'a d\'état à lui seul, tout est dans la paire.'},
   {n:'Anti-corrélés',b:c=>{c[0].g[1]='X';c[1].g[0]='H';c[2].cn=0},t:'<b>Anti-corrélation.</b> En partant de |01⟩, on obtient (|01⟩ + |10⟩)/√2 : les deux qubits donnent toujours des résultats opposés.'}
 ];
 const TOOLS=['H','X','Y','Z','S','T','CNOT','Gomme'];
 $('tools').innerHTML=TOOLS.map(t=>`<button class="tool${t.length>1?' small':''}" data-t="${t}" aria-pressed="false">${t==='CNOT'?'● CNOT':t}</button>`).join('');
 $('pre').innerHTML=PRESETS.map((p,i)=>`<button class="chip" data-p="${i}" aria-pressed="false">${p.n}</button>`).join('');
 
-function stateAt(k){let s=[[1,0],[0,0],[0,0],[0,0]];
-  for(let j=0;j<k;j++){const c=cols[j];if(c.cn>=0)s=cnot(s,c.cn);else for(let q=0;q<2;q++)if(c.g[q])s=apply1(s,M[c.g[q]],q)}return s}
+function stateAt(k){let s=[[1,0],[0,0],[0,0],[0,0]],n1=0,n2=0;
+  for(let j=0;j<k;j++){const c=cols[j];if(c.cn>=0){s=cnot(s,c.cn);n2++}else for(let q=0;q<2;q++)if(c.g[q]){s=apply1(s,M[c.g[q]],q);n1++}}
+  const f=(1-eps/1000)**n1*(1-eps/100)**n2;
+  return {s,f,p:s.map(c=>f*(c[0]**2+c[1]**2)+(1-f)/4)}}
+function reduced(s,q){let r00=0,r11=0,re=0,im=0;
+  for(let k=0;k<2;k++){const i0=q===0?k:2*k,i1=q===0?2+k:2*k+1,a=s[i0],b=s[i1];
+    r00+=a[0]**2+a[1]**2;r11+=b[0]**2+b[1]**2;re+=a[0]*b[0]+a[1]*b[1];im+=a[1]*b[0]-a[0]*b[1]}
+  return [2*re,-2*im,r00-r11]}
 
 function cellHTML(j,q){const c=cols[j];let inner='',cls='cell';
-  if(c.cn>=0){if(q===c.cn){inner='<span class="dot"></span>';cls+=q===0?' vd':' vu'}else{inner='<span class="tgt"></span>';cls+=q===0?' vd':' vu'}}
+  if(c.cn>=0){inner=q===c.cn?'<span class="dot"></span>':'<span class="tgt"></span>';cls+=q===0?' vd':' vu'}
   else if(c.g[q])inner=`<span class="g">${c.g[q]}</span>`;
   if(j===step-1)cls+=' now';
   const lab=c.cn>=0?(q===c.cn?'contrôle CNOT':'cible CNOT'):(c.g[q]||'vide');
@@ -410,9 +517,9 @@ function drawCircuit(){let h='';
   $('grid').innerHTML=h;
   $('stp').textContent=step===0?'État initial |00⟩':`Après la colonne ${step} sur ${NC}`;
   document.querySelectorAll('.tool').forEach(b=>b.setAttribute('aria-pressed',b.dataset.t===tool));
-  document.querySelectorAll('.chip').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.p===preset));
+  document.querySelectorAll('#pre .chip').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.p===preset));
   $('cap').innerHTML=preset>=0?PRESETS[preset].t:'<b>Circuit libre.</b> La simulation suit tes portes. Clique sur une case avec un outil sélectionné pour la modifier.';
-  drawAmps()}
+  drawAmps();drawQiskit()}
 
 const KETS=['|00⟩','|01⟩','|10⟩','|11⟩'];
 function fc(c){const r=Math.abs(c[0])<1e-9?0:c[0],i=Math.abs(c[1])<1e-9?0:c[1];
@@ -421,35 +528,101 @@ function fc(c){const r=Math.abs(c[0])<1e-9?0:c[0],i=Math.abs(c[1])<1e-9?0:c[1];
 function dial(c){const m=Math.hypot(...c);if(m<1e-9)return '<svg viewBox="0 0 28 28"></svg>';
   const a=Math.atan2(c[1],c[0]),x=14+10*Math.cos(a),y=14-10*Math.sin(a);
   return `<svg viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="14" r="11" fill="none" stroke="var(--line)" stroke-width="1.5"/><line x1="14" y1="14" x2="${x.toFixed(1)}" y2="${y.toFixed(1)}" stroke="var(--ink)" stroke-width="2.5" stroke-linecap="round"/></svg>`}
-function drawAmps(){const s=stateAt(step);
-  $('amps').innerHTML=s.map((c,i)=>{const p=c[0]**2+c[1]**2;
-    return `<div class="amp"><span class="k">${KETS[i]}</span><span class="t"><i style="width:${(p*100).toFixed(2)}%"></i></span><span class="p">${fr(p*100,1)}</span><span class="a">${fc(c)}</span>${dial(c)}</div>`}).join('')}
+const MO={yaw:-0.62,pitch:0.32,mini:true};
+let red=[[0,0,1],[0,0,1]];
+function drawMinis(){sphere($('m0'),red[0],MO);sphere($('m1'),red[1],MO)}
+function drawAmps(){const {s,f,p}=stateAt(step);
+  $('amps').innerHTML=s.map((c,i)=>`<div class="amp"><span class="k">${KETS[i]}</span><span class="t"><i style="width:${(p[i]*100).toFixed(2)}%"></i></span><span class="p">${fr(p[i]*100,1)}</span><span class="a">${fc(c)}</span>${dial(c)}</div>`).join('');
+  const r=[reduced(s,0),reduced(s,1)];red=r.map(x=>x.map(y=>y*f));drawMinis();
+  r.forEach((x,q)=>{const L=Math.hypot(...x),Lf=L*f;let t;
+    if(L<.02)t=`<b>q${q} : flèche nulle.</b> Pris seul, il est parfaitement aléatoire : il est intriqué avec l'autre.`;
+    else if(L<.98)t=`<b>q${q} : longueur ${fr(Lf,2)}.</b> En partie intriqué avec l'autre qubit.`;
+    else if(f<.995)t=`<b>q${q} : longueur ${fr(Lf,2)}.</b> Le bruit raccourcit sa flèche.`;
+    else t=`<b>q${q} : longueur 1.</b> État pur, indépendant de l'autre qubit.`;
+    $('t'+q).innerHTML=t});
+  $('cnzo').textContent=fr(eps,1)+' %';
+  $('fid').textContent=eps>0?`Fidélité de l'état à cette étape : ${fr(f*100,2)} %. Le reste est dilué en bruit uniforme, les probabilités glissent vers 25 % chacune. La colonne Amplitude reste celle du circuit idéal.`:'Machine parfaite : aucune erreur.';
+  document.querySelectorAll('#npre .chip').forEach(b=>b.setAttribute('aria-pressed',Math.abs(+b.dataset.e-eps)<1e-6));
+}
+function drawQiskit(){const L=['from qiskit import QuantumCircuit','','qc = QuantumCircuit(2)'];let n=0;
+  cols.forEach(c=>{if(c.cn>=0){L.push(`qc.cx(${c.cn}, ${1-c.cn})`);n++}else c.g.forEach((g,q)=>{if(g){L.push(`qc.${g.toLowerCase()}(${q})`);n++}})});
+  if(!n)L.push('# aucune porte pour l\'instant');
+  L.push('qc.measure_all()','','# Simulation locale, 1000 tirages','from qiskit.primitives import StatevectorSampler','res = StatevectorSampler().run([qc], shots=1000).result()','print(res[0].data.meas.get_counts())','','# Qiskit écrit les bits dans l\'ordre q1 q0 :','# le résultat « 10 » de cette page s\'affiche « 01 » dans Qiskit.');
+  $('qk').textContent=L.join('\n')}
 
 $('grid').addEventListener('click',e=>{const b=e.target.closest('.cell');if(!b)return;const j=+b.dataset.j,q=+b.dataset.q,c=cols[j];
   if(tool==='Gomme'){if(c.cn>=0)c.cn=-1;else c.g[q]=''}
   else if(tool==='CNOT'){c.cn=q;c.g=['','']}
   else{if(c.cn>=0){c.cn=-1;c.g=['','']}c.g[q]=tool}
-  preset=-1;step=NC;stopPlay();drawCircuit();clearHist()});
+  preset=-1;step=NC;stopPlay();clearHist();drawCircuit()});
 $('tools').addEventListener('click',e=>{const b=e.target.closest('.tool');if(!b)return;tool=b.dataset.t;drawCircuit()});
 $('pre').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;load(+b.dataset.p);play()});
+$('cnz').addEventListener('input',()=>{eps=+$('cnz').value;clearHist();drawAmps()});
+$('npre').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;eps=+b.dataset.e;$('cnz').value=eps;clearHist();drawAmps()});
 function load(i){cols=empty();PRESETS[i].b(cols);preset=i;step=NC;clearHist();drawCircuit()}
 function stopPlay(){clearInterval(playT);playT=null;$('play').textContent='Lancer'}
-function play(){stopPlay();step=0;drawCircuit();if(RM){step=NC;drawCircuit();return}
-  $('play').textContent='Pause';playT=setInterval(()=>{step++;drawCircuit();if(step>=NC)stopPlay()},750)}
-$('play').addEventListener('click',()=>{if(playT){stopPlay();return}if(step>=NC)play();else{$('play').textContent='Pause';playT=setInterval(()=>{step++;drawCircuit();if(step>=NC)stopPlay()},750)}});
+function run(){$('play').textContent='Pause';playT=setInterval(()=>{step++;drawCircuit();if(step>=NC)stopPlay()},750)}
+function play(){stopPlay();step=0;drawCircuit();if(RM){step=NC;drawCircuit();return}run()}
+$('play').addEventListener('click',()=>{if(playT){stopPlay();return}if(step>=NC)play();else run()});
 $('next').addEventListener('click',()=>{stopPlay();step=step>=NC?0:step+1;drawCircuit()});
 $('rew').addEventListener('click',()=>{stopPlay();step=0;drawCircuit()});
 $('clr').addEventListener('click',()=>{stopPlay();cols=empty();preset=-1;step=0;clearHist();drawCircuit()});
+$('cpq').addEventListener('click',e=>copy(e.currentTarget,$('qk').textContent));
 
+const sample=(p,n)=>{const c=p.map(()=>0);for(let k=0;k<n;k++){let r=Math.random(),i=0;while(i<p.length-1&&r>=p[i]){r-=p[i];i++}c[i]++}return c};
 function clearHist(){$('hist').innerHTML='';$('corr').textContent=''}
-$('shot').addEventListener('click',()=>{const s=stateAt(step),p=s.map(c=>c[0]**2+c[1]**2),n=[0,0,0,0];
-  for(let k=0;k<1000;k++){let r=Math.random(),i=0;while(i<3&&r>=p[i]){r-=p[i];i++}n[i]++}
-  const mx=Math.max(...n)||1;
+$('shot').addEventListener('click',()=>{const {p}=stateAt(step),n=sample(p,1000),mx=Math.max(...n)||1;
   $('hist').innerHTML=n.map((x,i)=>`<div class="amp"><span class="k">${KETS[i]}</span><span class="t"><i style="width:${x/mx*100}%"></i></span><span class="p">${x}</span><span class="a"></span><span></span></div>`).join('');
   const same=(n[0]+n[3])/10;
   $('corr').textContent=`Les deux qubits ont donné le même résultat dans ${fr(same,1)} % des cas.`+(same>99.9&&p[0]>.01&&p[3]>.01?' Pourtant chacun, pris seul, tombe sur 0 ou 1 au hasard.':'')});
 
-load(3);
+/* ---------- Grover ---------- */
+let gm=3,gstep=0,gT=null;
+const GS=[
+  {n:'Départ',d:'les deux qubits valent 0',c:'Toute l\'amplitude est sur |00⟩. Rien n\'est encore cherché.'},
+  {n:'Superposition',d:'H sur chaque qubit',c:'Les quatre cases ont la même amplitude, +0,5. Mesurer maintenant donnerait la bonne case une fois sur quatre, comme un tirage au hasard.'},
+  {n:'Oracle',d:'inverse le signe de la case marquée',c:'La case marquée passe à −0,5. Les probabilités n\'ont pas bougé : cette information est invisible à la mesure. La ligne pointillée montre la moyenne des amplitudes, +0,25.'},
+  {n:'Diffusion',d:'reflète chaque amplitude autour de la moyenne',c:'Chaque amplitude est renvoyée de l\'autre côté de la moyenne : +0,5 devient 0 et −0,5 devient +1. Toute l\'amplitude est sur la bonne case.'}
+];
+const gamps=k=>{let a=[1,0,0,0];if(k>=1)a=[.5,.5,.5,.5];if(k>=2)a=a.map((x,i)=>i===gm?-x:x);if(k>=3){const m=a.reduce((s,x)=>s+x,0)/4;a=a.map(x=>2*m-x)}return a.map(x=>Math.abs(x)<1e-12?0:x)};
+$('gm').innerHTML=KETS.map((k,i)=>`<button class="chip" data-m="${i}">${k}</button>`).join('');
+$('gs').innerHTML=GS.map((s,i)=>`<button class="gstep" data-s="${i}"><b>${i}</b><strong>${s.n}</strong><span>${s.d}</span></button>`).join('');
+function drawGrover(){const a=gamps(gstep),S=46,mean=a.reduce((s,x)=>s+x,0)/4;
+  $('gtitle').textContent=`Étape ${gstep} : ${GS[gstep].n}`;$('gcap').textContent=GS[gstep].c;
+  $('gch').innerHTML='<div class="gzero"></div>'+(gstep>=2?`<div class="gmean" style="top:${50-mean*S}%"><span>moyenne ${fr(mean,2)}</span></div>`:'')+
+    '<div class="gcols">'+a.map((x,i)=>{const h=Math.abs(x)*S,pos=x>=0?`bottom:50%;height:${h}%`:`top:50%;height:${h}%`,
+      lab=x>=0?`bottom:calc(50% + ${h}% + 4px)`:`top:calc(50% + ${h}% + 4px)`;
+      return `<div class="gcol"><div class="gbar${i===gm?' m':''}" style="${pos}"></div><div class="gval" style="${lab}">${x>0?'+':''}${fr(x,2)}</div></div>`}).join('')+'</div>';
+  $('gk').innerHTML=KETS.map((k,i)=>`<span class="${i===gm?'on':''}">${k}${i===gm?' marquée':''}</span>`).join('');
+  document.querySelectorAll('#gm .chip').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.m===gm));
+  document.querySelectorAll('.gstep').forEach(b=>{if(+b.dataset.s===gstep)b.setAttribute('aria-current','step');else b.removeAttribute('aria-current')});
+  drawGQ()}
+function drawGQ(){const bits=KETS[gm].slice(1,3),flip=[0,1].filter(q=>bits[q]==='0');
+  const xs=flip.length?`qc.x(${flip.length>1?'[0, 1]':flip[0]})`:null,L=['from qiskit import QuantumCircuit','','qc = QuantumCircuit(2)','qc.h([0, 1])            # superposition','',`# Oracle : inverse le signe de |${bits}⟩`];
+  if(xs)L.push(xs);L.push('qc.cz(0, 1)');if(xs)L.push(xs);
+  L.push('','# Diffusion : réflexion autour de la moyenne','qc.h([0, 1])','qc.x([0, 1])','qc.cz(0, 1)','qc.x([0, 1])','qc.h([0, 1])','','qc.measure_all()');
+  $('gq').textContent=L.join('\n');
+  $('gqs').textContent=`Case marquée |${bits}⟩ : Qiskit affichera « ${bits[1]+bits[0]} », car il lit les bits dans l'ordre q1 q0.`}
+function gstop(){clearInterval(gT);gT=null;$('gplay').textContent='Lancer l\'algorithme'}
+function gplay(){gstop();$('gres').textContent='';gstep=0;drawGrover();if(RM){gstep=3;drawGrover();return}
+  $('gplay').textContent='Pause';gT=setInterval(()=>{gstep++;drawGrover();if(gstep>=3)gstop()},1600)}
+$('gplay').addEventListener('click',()=>{if(gT)gstop();else gplay()});
+$('gm').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;gm=+b.dataset.m;gplay()});
+$('gs').addEventListener('click',e=>{const b=e.target.closest('.gstep');if(!b)return;gstop();gstep=+b.dataset.s;$('gres').textContent='';drawGrover()});
+$('gshot').addEventListener('click',()=>{const n=sample(gamps(gstep).map(x=>x*x),1000);
+  $('gres').textContent=`Après l'étape ${gstep} : la case marquée sort ${n[gm]} fois sur 1000.`+(gstep===3?' Une seule interrogation de l\'oracle a suffi.':gstep>=1?' Va jusqu\'à la diffusion pour voir la différence.':'')});
+$('cpg').addEventListener('click',e=>copy(e.currentTarget,$('gq').textContent));
+const ROWS=[[4,'2,25'],[100,'≈ 50'],[1e6,'≈ 500 000'],[1e12,'≈ 500 milliards']];
+const big=n=>n>=1e12?'1 000 milliards':Math.round(n).toLocaleString('fr-FR');
+$('sc').tBodies[0].innerHTML=ROWS.map(([N,c])=>`<tr><td>${big(N)}</td><td>${c}</td><td>${Math.floor(Math.PI/(4*Math.asin(1/Math.sqrt(N)))).toLocaleString('fr-FR')}</td></tr>`).join('');
+
+/* ---------- Démarrage ---------- */
+const redraw=()=>{draw();drawMinis()};
+const ro=new ResizeObserver(redraw);[cv,$('m0'),$('m1')].forEach(c=>ro.observe(c));
+const mo=new MutationObserver(redraw);mo.observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change',redraw);
+document.fonts&&document.fonts.ready.then(redraw);
+render();showTally();load(3);drawGrover();
 }
 </script>
 </body>
